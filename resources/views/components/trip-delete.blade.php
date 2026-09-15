@@ -1,0 +1,1 @@
+@props(['trip'])<form method="POST" action="{{ route('trips.destroy',$trip) }}" onsubmit="return confirm('Delete this trip and all its activities? This cannot be undone.')">@csrf @method('DELETE')<button class="text-red-700 underline">Delete trip</button></form>
