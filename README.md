@@ -4,7 +4,7 @@ This app helps travellers to organise their trips, activities and important trav
 
 ## Stack
 
-Laravel 13, PHP 8.3 or newer (developed with PHP 8.5), SQLite, Laravel Breeze, Blade, Tailwind CSS, and Vite. Use Node.js 22.12+ for the current Vite version. Dependencies are locked in composer.lock and package-lock.json.
+Laravel 13, PHP 8.4.1 or newer for the locked dependencies (developed with PHP 8.5), SQLite, Laravel Breeze, Blade, Tailwind CSS, and Vite. Use Node.js 22.12+ for the current Vite version. Dependencies are locked in composer.lock and package-lock.json.
 
 ## Run locally
 
@@ -62,7 +62,7 @@ Weather data: https://open-meteo.com/ ; location data: https://www.geonames.org/
 php artisan test --compact
 ```
 
-Tests use an in-memory SQLite database. Weather tests fake external requests. At the time of the initial GitHub upload, 82 tests and 244 assertions passed.
+Tests use an in-memory SQLite database. Weather tests fake external requests. Verified on 22 September 2026: 86 tests and 270 assertions passed, including form recovery after validation errors.
 
 ## Repository contents
 
@@ -72,4 +72,4 @@ The repository includes application source, migrations, seeders, tests and depen
 
 ## Coursework notes
 
-This implementation was developed with AI assistance. Review and understand the code before the viva. The M1 Blueprint and final Codebase Map are separate coursework documents; the Blueprint weather source needs to match Open-Meteo. This README is not the assessed Codebase Map.
+This implementation was developed with AI assistance. Review and understand the code before the viva. The updated Blueprint and Codebase Map are separate coursework documents. The weather provider is Open-Meteo. This README is not the assessed Codebase Map.

@@ -30,7 +30,7 @@
 <span class="completion-status text-sm text-teal-700">{{ $activity->is_completed ? 'Completed' : 'Planned' }}</span>
 </div>
 @if($activity->notes)<p class="whitespace-pre-line text-gray-600">{{ $activity->notes }}</p>@endif
-<details>
+<details @if(old('_form') === 'activity-'.$activity->id) open @endif>
 <summary class="cursor-pointer underline">Edit activity</summary>
 <form class="mt-4 space-y-4" method="POST" action="{{ route('activities.update',$activity) }}">@csrf @method('PUT') @include('activities.form',['activity'=>$activity])<button class="btn">Save activity</button>
 </form>
@@ -39,7 +39,7 @@
 </form>
 </div>
 @empty<p class="text-gray-600">No activities yet. Add your first stop below.</p>@endforelse</div>
-<details class="mt-6 border-t pt-5" @if($trip->activities->isEmpty()) open @endif>
+<details class="mt-6 border-t pt-5" @if($trip->activities->isEmpty() || old('_form') === 'activity-new') open @endif>
 <summary class="cursor-pointer font-semibold">+ Add activity</summary>
 <form class="mt-4 space-y-4" method="POST" action="{{ route('activities.store',$trip) }}">@csrf @include('activities.form',['activity'=>null])<button class="btn">Add activity</button>
 </form>
