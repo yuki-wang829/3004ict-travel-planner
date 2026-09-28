@@ -62,7 +62,7 @@ Weather data: https://open-meteo.com/ ; location data: https://www.geonames.org/
 php artisan test --compact
 ```
 
-Tests use an in-memory SQLite database. Weather tests fake external requests. Verified on 22 September 2026: 86 tests and 270 assertions passed, including form recovery after validation errors.
+Tests use an in-memory SQLite database. Weather tests fake external requests. Verified on 28 September 2026: 87 tests and 277 assertions passed, including recovery after malformed tag input and form recovery after validation errors.
 
 ## Repository contents
 
@@ -72,4 +72,4 @@ The repository includes application source, migrations, seeders, tests and depen
 
 ## Coursework notes
 
-This implementation was developed with AI assistance. Review and understand the code before the viva. The updated Blueprint and Codebase Map are separate coursework documents. The weather provider is Open-Meteo. This README is not the assessed Codebase Map.
+This implementation was developed with AI assistance. Review and understand the code before the viva. The Blueprint is a separate coursework document. Codebase_Map_s5415967.docx and Codebase_Map_s5415967.pdf contain the feature claims and code locations. The AI log distinguishes AI-assisted fixes from the student's manual checks; review it for accuracy before submission. The weather provider is Open-Meteo. This README is not the assessed Codebase Map.

@@ -80,4 +80,23 @@ class FormRecoveryTest extends TestCase
         $this->get('/admin')->assertSee('name="name" value="Culture" required', false);
         $this->assertDatabaseCount('tags', 1);
     }
+
+    public function test_invalid_tag_type_returns_to_a_usable_trip_form(): void
+    {
+        $trip = Trip::factory()->create();
+        $tag = Tag::factory()->create(['name' => 'Culture']);
+        $trip->tags()->attach($tag);
+
+        $this->actingAs($trip->user)->from(route('trips.edit', $trip))
+            ->put(route('trips.update', $trip), [
+                'title' => 'Unsaved trip title', 'destination_id' => $trip->destination_id,
+                'start_date' => '2026-12-10', 'end_date' => '2026-12-20',
+                'status' => 'planning', 'tags' => 'invalid-scalar',
+            ])->assertSessionHasErrors('tags');
+
+        $this->get(route('trips.edit', $trip))->assertOk()
+            ->assertSee('Unsaved trip title')->assertSee('Culture');
+        $this->assertSame($trip->title, $trip->fresh()->title);
+        $this->assertDatabaseHas('trip_tag', ['trip_id' => $trip->id, 'tag_id' => $tag->id]);
+    }
 }

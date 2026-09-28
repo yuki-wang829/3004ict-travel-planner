@@ -25,7 +25,7 @@
 <fieldset>
 <legend class="mb-3">Tags</legend>
 <div class="grid grid-cols-2 gap-4">@foreach($tags as $tag)<label class="flex items-center gap-2">
-<input type="checkbox" name="tags[]" value="{{ $tag->id }}" @checked(in_array($tag->id,(session()->hasOldInput() ? old('tags',[]) : ($trip->exists ? $trip->tags->modelKeys() : []))))>{{ $tag->name }}</label>@endforeach</div>
+<input type="checkbox" name="tags[]" value="{{ $tag->id }}" @checked(in_array($tag->id,(session()->hasOldInput() ? (array) old('tags',[]) : ($trip->exists ? $trip->tags->modelKeys() : []))))>{{ $tag->name }}</label>@endforeach</div>
 </fieldset>
 </div>
 </div>
