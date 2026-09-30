@@ -33,6 +33,9 @@ class TripRequest extends FormRequest
         ];
     }
 
+    /**
+     * Prevent a trip date change from leaving existing activities outside the trip period.
+     */
     public function after(): array
     {
         return [function (Validator $validator): void {

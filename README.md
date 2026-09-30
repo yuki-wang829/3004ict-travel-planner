@@ -62,7 +62,7 @@ Weather data: https://open-meteo.com/ ; location data: https://www.geonames.org/
 php artisan test --compact
 ```
 
-Tests use an in-memory SQLite database. Weather tests fake external requests. Verified on 28 September 2026: 87 tests and 277 assertions passed, including recovery after malformed tag input and form recovery after validation errors.
+Tests use an in-memory SQLite database. Weather tests fake external requests. Verified on 30 September 2026: 88 tests and 281 assertions passed, including zero-valued search terms, recovery after malformed tag input and form recovery after validation errors.
 
 ## Repository contents
 

@@ -23,6 +23,9 @@ class TripWeatherController extends Controller
         return view('trips.weather', compact('weather'));
     }
 
+    /**
+     * Match both city and country to avoid namesakes; provider failure must not prevent trip planning.
+     */
     private function forecast(Destination $destination): ?array
     {
         try {

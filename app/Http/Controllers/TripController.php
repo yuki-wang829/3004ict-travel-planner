@@ -17,11 +17,15 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class TripController extends Controller
 {
+    /**
+     * Keep the search inside the owner relationship so OR conditions cannot expose other users’ trips.
+     */
     public function index(Request $request): View
     {
         $filters = $request->validate(['q' => ['nullable', 'string', 'max:150'], 'status' => ['nullable', Rule::in(Trip::STATUSES)], 'sort' => ['nullable', Rule::in(['newest', 'oldest'])], 'page' => ['nullable', 'integer', 'min:1']]);
         $query = $request->user()->trips()->with(['destination', 'tags']);
-        if ($search = $filters['q'] ?? null) {
+        $search = $filters['q'] ?? null;
+        if ($search !== null && $search !== '') {
             $query->where(function ($q) use ($search) {
                 $q->where('title', 'like', "%{$search}%")->orWhereHas('destination', function ($d) use ($search) {
                     $d->where('city', 'like', "%{$search}%")->orWhere('country', 'like', "%{$search}%");
@@ -41,6 +45,9 @@ class TripController extends Controller
         return view('trips.form', ['trip' => new Trip, 'destinations' => Destination::orderBy('city')->get(), 'tags' => Tag::orderBy('name')->get()]);
     }
 
+    /**
+     * Save the trip and tag links together; remove the uploaded file if the database transaction fails.
+     */
     public function store(TripRequest $request): RedirectResponse
     {
         $data = $request->safe()->except(['tags', 'cover_image']);
@@ -80,6 +87,9 @@ class TripController extends Controller
         return view('trips.form', ['trip' => $trip, 'destinations' => Destination::orderBy('city')->get(), 'tags' => Tag::orderBy('name')->get()]);
     }
 
+    /**
+     * Retain the previous cover until the trip and its tag links have been saved successfully.
+     */
     public function update(TripRequest $request, Trip $trip): RedirectResponse
     {
         $data = $request->safe()->except(['tags', 'cover_image']);
@@ -114,14 +124,17 @@ class TripController extends Controller
             Storage::disk('local')->delete($path);
         }
 
-return to_route('trips.index')->with('success', 'Trip deleted.');
+        return to_route('trips.index')->with('success', 'Trip deleted.');
     }
 
+    /**
+     * Serve covers through the ownership policy rather than a publicly accessible storage URL.
+     */
     public function cover(Trip $trip): StreamedResponse
     {
         Gate::authorize('view', $trip);
         abort_unless($trip->cover_image && Storage::disk('local')->exists($trip->cover_image), 404);
 
-        return Storage::disk('local')->response($trip->cover_image,null,['X-Content-Type-Options' => 'nosniff']);
+        return Storage::disk('local')->response($trip->cover_image, null, ['X-Content-Type-Options' => 'nosniff']);
     }
 }

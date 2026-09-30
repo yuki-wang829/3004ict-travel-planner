@@ -130,6 +130,20 @@ class TripTest extends TestCase
         $trip = Trip::factory()->create();
         Activity::factory()->for($trip)->create();
         $this->actingAs($trip->user)->put(route('trips.update', $trip), array_merge($this->data(), ['start_date' => '2026-12-12']))->assertSessionHasErrors('start_date');
-        $this->assertSame('2026-12-10',$trip->fresh()->start_date->format('Y-m-d'));
+        $this->assertSame('2026-12-10', $trip->fresh()->start_date->format('Y-m-d'));
+    }
+
+    public function test_zero_search_term_filters_results_instead_of_showing_all_trips(): void
+    {
+        $user = User::factory()->create();
+        $destination = Destination::factory()->create(['city' => 'Tokyo', 'country' => 'Japan']);
+        Trip::factory()->for($user)->for($destination)->create(['title' => 'Route 0 holiday']);
+        Trip::factory()->for($user)->for($destination)->create(['title' => 'Unrelated holiday']);
+
+        $this->actingAs($user)->get('/trips?q=0')
+            ->assertOk()
+            ->assertSee('Route 0 holiday')
+            ->assertDontSee('Unrelated holiday')
+            ->assertViewHas('trips', fn ($trips) => $trips->total() === 1);
     }
 }
