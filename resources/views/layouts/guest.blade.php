@@ -17,7 +17,7 @@
     <body class="font-sans text-gray-900 antialiased">
         <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gray-100">
             <div>
-                <a href="/">
+                <a href="{{ url('/') }}">
                     <span class="text-2xl font-bold text-teal-800">Travel Planner</span>
                 </a>
             </div>
