@@ -3,6 +3,7 @@
 namespace Tests\Feature\Auth;
 
 use App\Models\User;
+use App\Providers\AppServiceProvider;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -15,6 +16,21 @@ class AuthenticationTest extends TestCase
         $response = $this->get('/login');
 
         $response->assertStatus(200);
+    }
+
+    public function test_https_deployment_uses_secure_login_form_action_behind_http_proxy(): void
+    {
+        config(['app.url' => 'https://localhost']);
+        (new AppServiceProvider($this->app))->boot();
+
+        $this->get('http://localhost/login')->assertOk()
+            ->assertSee('action="https://localhost/login"', false);
+    }
+
+    public function test_local_http_deployment_keeps_usable_login_form_action(): void
+    {
+        $this->get('http://localhost/login')->assertOk()
+            ->assertSee('action="http://localhost/login"', false);
     }
 
     public function test_users_can_authenticate_using_the_login_screen(): void
